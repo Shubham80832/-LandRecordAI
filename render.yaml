@@ -1,0 +1,24 @@
+databases:
+  - name: landrecord-ai-db
+    databaseName: landrecord
+    user: landrecord
+    plan: free
+
+services:
+  - type: web
+    name: landrecord-ai-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: landrecord-ai-db
+          property: connectionString
+      - key: CORS_ORIGINS
+        value: '["*"]'
+      - key: UPLOAD_DIR
+        value: /tmp/landrecord-uploads

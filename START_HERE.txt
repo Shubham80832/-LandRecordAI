@@ -1,0 +1,24 @@
+LANDRECORD AI - CHALANE KE STEPS
+
+Pehle ek baar Tesseract OCR install karein (Windows installer, Hindi data ke saath).
+Agar Tesseract PATH mein na ho to backend/.env mein TESSERACT_CMD add karein (README dekhein).
+
+TERMINAL 1 - BACKEND
+  cd backend
+  python -m venv .venv
+  .venv\Scripts\activate
+  pip install -r requirements.txt
+  uvicorn app.main:app --reload
+
+TERMINAL 2 - FRONTEND
+  cd frontend
+  npm install
+  npm run dev
+
+BROWSER
+  http://localhost:5173
+  Upload tab mein koi land record image (png/jpg) choose karke Upload dabayein.
+  Review tab mein low-confidence records dikhenge, unhe correct karke Save karein.
+
+API DOCS (test ke liye)
+  http://localhost:8000/docs
